@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Visitors</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 0;
+      overflow: hidden;
+    }
+    .admin-container {
+      width: 100%;
+      max-width: 800px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .admin-header h1 {
+      font-size: 1.8rem;
+    }
+    .table-wrapper {
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-family: 'Syne', sans-serif;
+      color: var(--accent-light);
+      position: sticky;
+      top: 0;
+      background: var(--bg-card);
+    }
+    #auth-panel {
+      text-align: center;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    #dashboard-panel {
+      display: none;
+    }
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-container" id="auth-panel">
+    <h1>Admin Login</h1>
+    <p style="margin-bottom: 20px;">Enter password to view visitors</p>
+    <form id="admin-login-form">
+      <input type="password" id="admin-pass" class="form-input" placeholder="Password" style="width: 100%; padding: 12px; margin-bottom: 16px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; border-radius: var(--radius-sm);" required>
+      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Login</button>
+    </form>
+    <p id="login-error" style="color: #ff6b6b; margin-top: 12px; display: none;">Incorrect password</p>
+  </div>
+
+  <div class="admin-container" id="dashboard-panel">
+    <div class="admin-header">
+      <h1>Visitor Logs</h1>
+      <button class="btn btn-outline" onclick="location.href='index.html'" style="padding: 8px 16px; font-size: 0.85rem;">Back to Site</button>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Time</th>
+            <th>Page</th>
+          </tr>
+        </thead>
+        <tbody id="visitors-table-body">
+          <tr>
+            <td colspan="3" class="loading">Connect Firebase to see data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+  
+  <script>
+    // NOTE: MUST match the config in script.js
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('admin-pass').value;
+      // Simple hardcoded password for now: "admin123"
+      if (pass === 'admin123') {
+        document.getElementById('auth-panel').style.display = 'none';
+        document.getElementById('dashboard-panel').style.display = 'block';
+        loadData();
+      } else {
+        document.getElementById('login-error').style.display = 'block';
+      }
+    });
+
+    async function loadData() {
+      const tbody = document.getElementById('visitors-table-body');
+      
+      try {
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        if (firebaseConfig.projectId === "YOUR_PROJECT_ID") {
+          tbody.innerHTML = '<tr><td colspan="3" class="loading" style="color: #ff6b6b;">Please enter your Firebase config keys in admin.html and script.js to see data. <br> <small>You can use the site normally for now.</small></td></tr>';
+          return;
+        }
+
+        const snapshot = await db.collection("visitors").orderBy("timestamp", "desc").get();
+        
+        if (snapshot.empty) {
+          tbody.innerHTML = '<tr><td colspan="3" class="loading">No visitors logged yet.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = '';
+        snapshot.forEach(doc => {
+          const data = doc.data();
+          const date = data.timestamp ? data.timestamp.toDate().toLocaleString() : 'Just now';
+          
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${data.name}</strong></td>
+            <td style="color: var(--text-muted); font-size: 0.9rem;">${date}</td>
+            <td style="color: var(--text-muted); font-size: 0.9rem;">${data.pathname || '/'}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+      } catch (err) {
+        console.error("Error loading Firebase data", err);
+        tbody.innerHTML = '<tr><td colspan="3" class="loading" style="color: #ff6b6b;">Error connecting to Firebase. Check console.</td></tr>';
+      }
+    }
+  </script>
+</body>
+</html>
