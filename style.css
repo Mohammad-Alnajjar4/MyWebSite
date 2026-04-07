@@ -41,6 +41,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: 'DM Sans', sans-serif;
   background-color: var(--bg);
+  cursor: none; /* Custom Cursor Override */
   background-image: radial-gradient(
     ellipse 80% 50% at 50% -10%,
     rgba(108, 99, 255, 0.15) 0%,
@@ -752,24 +753,27 @@ body {
 .login-gate-bg {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: #060612; /* var(--bg) fallback */
-  background: radial-gradient(ellipse at center, #141430 0%, #060612 100%);
+  background: radial-gradient(circle at 50% 50%, rgba(20, 20, 50, 1), var(--bg));
   z-index: 1;
 }
 
-/* Simple moving particles in bg */
-.login-gate-bg::after {
+.login-gate-bg::before {
   content: '';
   position: absolute;
   top: -50%; left: -50%; width: 200%; height: 200%;
-  background: transparent;
-  background-image: radial-gradient(var(--accent-light) 1px, transparent 1px);
-  background-size: 50px 50px;
-  opacity: 0.1;
-  animation: gatePan 30s linear infinite;
+  background: radial-gradient(ellipse at 50% 50%, rgba(108, 99, 255, 0.15), transparent 60%);
+  animation: meshAnim 20s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+  pointer-events: none;
 }
-@keyframes gatePan {
-  100% { transform: translateY(50px) translateX(50px); }
+
+.login-gate-bg::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(120deg, rgba(108, 99, 255, 0.1) 0%, transparent 40%, rgba(50, 40, 150, 0.05) 100%);
+  background-size: 200% 200%;
+  animation: auroraAnim 15s ease infinite alternate;
+  pointer-events: none;
 }
 
 .login-gate-content {
@@ -846,3 +850,79 @@ body {
   0% { opacity: 0; transform: translateY(15px); }
   100% { opacity: 1; transform: translateY(0); }
 }
+
+/* =============================================
+   CUSTOM CURSOR & SCROLL PROGRESS
+   ============================================= */
+a, button, input, .contact-card { cursor: none !important; }
+
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 6px; height: 6px;
+  background-color: var(--white);
+  border-radius: 50%;
+  z-index: 100000;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-outline {
+  position: fixed;
+  top: 0; left: 0;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(108, 99, 255, 0.8);
+  border-radius: 50%;
+  z-index: 100000;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.cursor-outline.hovering {
+  width: 52px; height: 52px;
+  background-color: rgba(108, 99, 255, 0.15);
+  border-color: rgba(108, 99, 255, 0.5);
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+  z-index: 100001;
+  width: 0%;
+  box-shadow: 0 0 10px var(--accent-glow);
+  pointer-events: none;
+}
+
+#bg-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 9998; /* High enough to be visible, won't block UI */
+}
+
+/* =============================================
+   LIVELY ANIMATIONS & PULSING
+   ============================================= */
+@keyframes floatY {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(108, 99, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(108, 99, 255, 0); }
+}
+
+.contact-icon-wrap { animation: pulseGlow 3s infinite; }
+.hero-badge { animation: floatY 4s ease-in-out infinite; }
+.uni-link img { animation: floatY 5s ease-in-out infinite; }
+
+/* Stagger reveals handled partially in JS, but helper classes: */
+.stagger-item { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.stagger-item.visible { opacity: 1; transform: translateY(0); }
