@@ -41,7 +41,6 @@ html { scroll-behavior: smooth; }
 body {
   font-family: 'DM Sans', sans-serif;
   background-color: var(--bg);
-  cursor: none; /* Custom Cursor Override */
   background-image: radial-gradient(
     ellipse 80% 50% at 50% -10%,
     rgba(108, 99, 255, 0.15) 0%,
@@ -852,38 +851,8 @@ body {
 }
 
 /* =============================================
-   CUSTOM CURSOR & SCROLL PROGRESS
+   SCROLL PROGRESS
    ============================================= */
-a, button, input, .contact-card { cursor: none !important; }
-
-.cursor-dot {
-  position: fixed;
-  top: 0; left: 0;
-  width: 6px; height: 6px;
-  background-color: var(--white);
-  border-radius: 50%;
-  z-index: 100000;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-.cursor-outline {
-  position: fixed;
-  top: 0; left: 0;
-  width: 36px; height: 36px;
-  border: 1px solid rgba(108, 99, 255, 0.8);
-  border-radius: 50%;
-  z-index: 100000;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: width 0.2s, height 0.2s, background 0.2s, border-color 0.2s;
-}
-
-.cursor-outline.hovering {
-  width: 52px; height: 52px;
-  background-color: rgba(108, 99, 255, 0.15);
-  border-color: rgba(108, 99, 255, 0.5);
-}
 
 .scroll-progress-bar {
   position: fixed;
