@@ -162,37 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ----- CUSTOM CURSOR DELAYED TRACKING ----- */
-  const cursorDot = document.getElementById('cursor-dot');
-  const cursorOutline = document.getElementById('cursor-outline');
-  if (cursorDot && cursorOutline) {
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let outlineX = mouseX;
-    let outlineY = mouseY;
-    
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorDot.style.left = `${mouseX}px`;
-      cursorDot.style.top = `${mouseY}px`;
-    });
 
-    const renderCursor = () => {
-      outlineX += (mouseX - outlineX) * 0.15;
-      outlineY += (mouseY - outlineY) * 0.15;
-      cursorOutline.style.left = `${outlineX}px`;
-      cursorOutline.style.top = `${outlineY}px`;
-      requestAnimationFrame(renderCursor);
-    };
-    renderCursor();
-
-    const hoverables = document.querySelectorAll('a, button, input, .contact-card, .btn');
-    hoverables.forEach(el => {
-      el.addEventListener('mouseenter', () => cursorOutline.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => cursorOutline.classList.remove('hovering'));
-    });
-  }
 
   /* ----- SCROLL PROGRESS BAR ----- */
   const scrollProgress = document.getElementById('scroll-progress');
@@ -247,8 +217,10 @@ document.addEventListener('DOMContentLoaded', () => {
         this.isAmbient = isAmbient;
         
         if (isAmbient) {
-          this.vx = (Math.random() - 0.5) * 0.3;
-          this.vy = (Math.random() - 0.5) * 0.3;
+          this.baseVx = (Math.random() - 0.5) * 0.3;
+          this.baseVy = (Math.random() - 0.5) * 0.3;
+          this.vx = this.baseVx;
+          this.vy = this.baseVy;
           this.life = 1;
         } else {
           const angle = Math.random() * Math.PI * 2;
@@ -261,16 +233,30 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        
-        if (!this.isAmbient) {
+        if (this.isAmbient) {
+          const dx = mouseX - this.x;
+          const dy = mouseY - this.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          
+          if (dist < 120) {
+            const force = (120 - dist) / 120;
+            this.vx -= (dx / dist) * force * 0.6;
+            this.vy -= (dy / dist) * force * 0.6;
+          } else {
+            this.vx += (this.baseVx - this.vx) * 0.02;
+            this.vy += (this.baseVy - this.vy) * 0.02;
+          }
+
+          this.x += this.vx;
+          this.y += this.vy;
+
+          if (this.x < 0 || this.x > canvas.width) { this.baseVx *= -1; this.vx *= -1; }
+          if (this.y < 0 || this.y > canvas.height) { this.baseVy *= -1; this.vy *= -1; }
+        } else {
+          this.x += this.vx;
+          this.y += this.vy;
           this.life -= this.decay;
           this.size = Math.max(0, this.size - this.decay * 2);
-        } else {
-          // Bounce ambient particles off screen edges slowly
-          if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-          if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
         }
       }
 
@@ -301,7 +287,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let lastX = 0, lastY = 0;
+    let mouseX = -1000, mouseY = -1000;
     window.addEventListener('pointermove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
       // Throttle spawning
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
