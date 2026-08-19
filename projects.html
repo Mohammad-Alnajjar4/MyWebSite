@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects — Mohammad Alnajjar</title>
+  <title>Projects — Mohammed Alnajjar</title>
+  <meta name="description" content="Full-stack projects by Mohammed Alnajjar — a pharmacy/hospital platform, a music streaming app, a quiz platform, and a student-teacher messaging app.">
+  <meta property="og:title" content="Projects — Mohammed Alnajjar">
+  <meta property="og:description" content="Full-stack web development projects.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230e0e24'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='60' font-weight='700' fill='%23a89cff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 </head>
@@ -12,7 +20,12 @@
   <div class="scroll-progress-bar" id="scroll-progress"></div>
   <canvas id="bg-canvas"></canvas>
 
-  <!-- ===== NAVBAR ===== -->
+  <!-- ===== NAVBAR =====
+       NOTE: this markup is duplicated across index.html, about.html,
+       experience.html, projects.html and contact.html. If you add a
+       page or change a link, update it in all five files. Worth
+       turning into a shared template later if a build step gets
+       added to the project. -->
   <nav class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">M.<span>Alnajjar</span></a>
@@ -20,6 +33,7 @@
       <ul class="nav-links">
         <li><a href="index.html"><i class="bx bx-home"></i> Home</a></li>
         <li><a href="about.html"><i class="bx bx-user"></i> About</a></li>
+        <li><a href="experience.html"><i class="bx bx-briefcase"></i> Experience</a></li>
         <li><a href="projects.html"><i class="bx bx-code-block"></i> Projects</a></li>
         <li><a href="contact.html"><i class="bx bx-phone"></i> Contact</a></li>
       </ul>
@@ -33,6 +47,7 @@
   <div class="mobile-menu">
     <a href="index.html"><i class="bx bx-home"></i> Home</a>
     <a href="about.html"><i class="bx bx-user"></i> About</a>
+    <a href="experience.html"><i class="bx bx-briefcase"></i> Experience</a>
     <a href="projects.html"><i class="bx bx-code-block"></i> Projects</a>
     <a href="contact.html"><i class="bx bx-phone"></i> Contact</a>
   </div>
@@ -51,104 +66,195 @@
         <!--
           ============================================================
           HOW TO ADD A PROJECT:
-          Copy one of the .card.project-card blocks below,
-          then update proj-type, h3, p, and proj-chips to match
-          your project. Add an href to the card's <a> tag if it
-          has a live demo or GitHub link.
+          Copy one of the .card.project-card blocks below, then update
+          proj-type, h3, p, and proj-chips to match your project. Add
+          an href to the card's <a> tag if it has a live demo or
+          GitHub link. Content below is sourced from your CV.
           ============================================================
         -->
 
-        <!-- Project 1 -->
+        <!-- Medlinka -->
         <div class="card project-card reveal reveal-d1">
-          <span class="proj-type">Web App</span>
-          <h3>Project One 
-            EduChat – Student–Teacher Communication Application
-          </h3>
+          <span class="proj-type">Personal Project · 3 months</span>
+          <h3>Medlinka – Pharmacy &amp; Hospital Web Application</h3>
           <p>
-           EduChat is a secure educational communication platform designed specifically for
-            students and teachers within schools and universities. The application enables realtime messaging and organized academic communication, making it easier to discuss
-            lessons, assignments, announcements, and academic support in a professional
-            environment.
-            I Developed EduChat, a student–teacher communication app using Java,
-            JavaScript , C, C++, and React.
-            Built secure messaging features for academic communication.
-            Designed frontend with React and backend services with Java.
-            Applied client–server architecture and role-based access control.
-            Improved skills in full stack development and software system design.
+            A full-stack web application connecting patients with pharmacies and hospitals,
+            streamlining access to care and medication. Integrated an AI-powered symptom-checker
+            chat feature so users can describe symptoms and get guidance before a consultation, plus
+            an end-to-end digital prescription workflow letting patients order medicine directly
+            after seeing a doctor.
+          </p>
+          <div class="proj-chips">
+            <span class="proj-chip">React</span>
+            <span class="proj-chip">Node.js</span>
+            <span class="proj-chip">PostgreSQL</span>
+            <span class="proj-chip">Claude AI</span>
+          </div>
+        </div>
+
+        <!-- Music Streaming Platform -->
+        <div class="card project-card reveal reveal-d2">
+          <span class="proj-type">Team Project · 2 months</span>
+          <h3>Music Streaming Platform (Spotify-Inspired)</h3>
+          <p>
+            Collaborated with a team to design and build a custom music streaming platform from
+            concept to functioning product, implementing core end-to-end streaming features while
+            contributing to team-driven software architecture decisions. Practiced Agile
+            collaboration and version control workflows to coordinate development across a
+            multi-person team.
+          </p>
+          <div class="proj-chips">
+            <span class="proj-chip">JavaScript</span>
+            <span class="proj-chip">HTML</span>
+            <span class="proj-chip">CSS</span>
+            <span class="proj-chip">MySQL</span>
+          </div>
+        </div>
+
+        <!-- HTML & CSS Quiz Test Platform -->
+        <div class="card project-card reveal reveal-d3">
+          <span class="proj-type">Personal Project · 2 months</span>
+          <h3>HTML &amp; CSS Quiz Test Platform</h3>
+          <p>
+            A full-stack quiz web application to test users on HTML &amp; CSS knowledge, from
+            database design to deployment. Built responsive frontend interfaces alongside backend
+            scoring logic and dynamic question-management functionality, and applied software
+            testing practices to validate scoring accuracy and keep the experience bug-free.
+          </p>
+          <div class="proj-chips">
+            <span class="proj-chip">JavaScript</span>
+            <span class="proj-chip">HTML</span>
+            <span class="proj-chip">CSS</span>
+            <span class="proj-chip">PostgreSQL</span>
+            <span class="proj-chip">Claude AI</span>
+          </div>
+        </div>
+
+        <!-- EduConnect -->
+        <div class="card project-card reveal reveal-d4">
+          <span class="proj-type">Team Project · 3 months</span>
+          <h3>EduConnect – Student-Teacher Messaging Platform</h3>
+          <p>
+            A WhatsApp-inspired messaging application connecting students and teachers within
+            university and school communities. Built backend logic in Java for authentication,
+            message routing, and data persistence, with Firebase powering real-time delivery and
+            MySQL storing accounts, conversation history, and moderation logs — including a content
+            supervision system to help keep conversations safe.
           </p>
           <div class="proj-chips">
             <span class="proj-chip">Java</span>
-            <span class="proj-chip">Node.js</span>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="card project-card reveal reveal-d2">
-          <span class="proj-type">Backend</span>
-          <h3>Project Two
-            Music Streaming Website – Spotify-like Platform
-          </h3>
-          <p>
-               Developed a full stack music streaming website that allows users to search, stream, and
-          manage music content through a modern web interface. The platform focuses on fast
-          performance, usability, and scalable architecture to support multiple users and large
-          media libraries.
-          Developed a Spotify-like music streaming website using Java, C, C++, and React
-          Implemented user authentication, music streaming, playlists, and search features
-          Built responsive frontend with React and backend REST APIs with Java
-          Optimized media processing components using C/C++
-          Applied client–server architecture and full stack development principles
-
-          </p>
-          <div class="proj-chips">
-            <span class="proj-chip">Javascript</span>
-            <span class="proj-chip">SQL</span>
-            <span class="proj-chip">HTML</span>
-            <span class="proj-chip">CSS</span>
-            <span class="proj-chip">MongoDB</span>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="card project-card reveal reveal-d3">
-          <span class="proj-type">Skills</span>
-          <h2>>>>>></h2>
-          <h4>Leadership</h4>
-          <h4>Multitasking</h4>
-          <h4>Fast learner</h4>
-          <h4>Problem Solving</h4>
-          <h2>>>>>></h2>
-          <h4>Programming languages</h4>
-          <h4>Java</h4>
-          <h4>C</h4>
-          <h4>C++</h4>
-          <h4>Python</h4>
-          <h4>JavaScript</h4>
-          <h4>HTML-CSS</h4>
-          <h4>Node.js</h4>
-          <p>
-            These are some of my skills that i am professional in.
-          </p>
-          <div class="proj-chips">
-            <span class="proj-chip">Problem solving</span>
-            <span class="proj-chip">Gamer</span>
-            <span class="proj-chip">Coffee addict</span>
+            <span class="proj-chip">JavaScript</span>
+            <span class="proj-chip">MySQL</span>
+            <span class="proj-chip">Firebase</span>
+            <span class="proj-chip">REST APIs</span>
           </div>
         </div>
 
         <!-- Add more project cards here following the same pattern -->
 
       </div>
+
+      <!-- ===== SKILLS & TOOLS ===== -->
+      <div class="section-title reveal" style="margin-top: 90px;">
+        <h2>Skills &amp; Tools</h2>
+        <p>Technologies and practices I work with.</p>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="card skill-card reveal reveal-d1">
+          <h4>Programming Languages</h4>
+          <div class="proj-chips">
+            <span class="proj-chip">C#</span>
+            <span class="proj-chip">C</span>
+            <span class="proj-chip">C++</span>
+            <span class="proj-chip">Java</span>
+            <span class="proj-chip">Python</span>
+            <span class="proj-chip">JavaScript</span>
+            <span class="proj-chip">HTML</span>
+            <span class="proj-chip">CSS</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal reveal-d2">
+          <h4>Frontend</h4>
+          <div class="proj-chips">
+            <span class="proj-chip">React.js</span>
+            <span class="proj-chip">Next.js</span>
+            <span class="proj-chip">Flutter</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal reveal-d3">
+          <h4>Backend</h4>
+          <div class="proj-chips">
+            <span class="proj-chip">Node.js</span>
+            <span class="proj-chip">.NET</span>
+            <span class="proj-chip">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal reveal-d4">
+          <h4>Databases</h4>
+          <div class="proj-chips">
+            <span class="proj-chip">PostgreSQL</span>
+            <span class="proj-chip">MySQL</span>
+            <span class="proj-chip">SQL</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal reveal-d1">
+          <h4>QA &amp; Design</h4>
+          <div class="proj-chips">
+            <span class="proj-chip">Software Testing &amp; QA</span>
+            <span class="proj-chip">UI/UX Design</span>
+            <span class="proj-chip">Debugging</span>
+            <span class="proj-chip">Cross-Browser Testing</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal reveal-d2">
+          <h4>Leadership &amp; Methodology</h4>
+          <div class="proj-chips">
+            <span class="proj-chip">Team Leadership</span>
+            <span class="proj-chip">Agile Collaboration</span>
+            <span class="proj-chip">Strategic Planning</span>
+            <span class="proj-chip">Cross-Functional Communication</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal reveal-d3">
+          <h4>AI</h4>
+          <div class="proj-chips">
+            <span class="proj-chip">OpenAI</span>
+            <span class="proj-chip">Google Gemini API</span>
+            <span class="proj-chip">AI Integration</span>
+          </div>
+        </div>
+
+        <div class="card skill-card reveal reveal-d4">
+          <h4>Tools</h4>
+          <div class="proj-chips">
+            <span class="proj-chip">Git</span>
+            <span class="proj-chip">GitHub</span>
+            <span class="proj-chip">Visual Studio</span>
+            <span class="proj-chip">VS Code</span>
+          </div>
+        </div>
+
+      </div>
+
     </div>
   </section>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
-      <p>© 2026 <span>Mohammad Alnajjar</span>. All rights reserved.</p>
+      <p>© 2026 <span>Mohammed Alnajjar</span>. All rights reserved.</p>
     </div>
   </footer>
 
+  <script src="firebase-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -3,8 +3,10 @@
    Global styles, components, layout
    ============================================= */
 
-/* --- Google Fonts --- */
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+/* --- Fonts ---
+   Syne + DM Sans are now loaded via <link> tags in each page's
+   <head> instead of a CSS @import — @import blocks other
+   stylesheet loading until it resolves, a <link> doesn't. --- */
 
 /* --- CSS Variables (Design Tokens) --- */
 :root {
@@ -38,14 +40,13 @@
 
 html { scroll-behavior: smooth; }
 
+/* Single source of truth for body styling. Per-page background
+   animations (aurora, particles, grid, etc.) are layered on top
+   via the .page-* classes further down. */
 body {
   font-family: 'DM Sans', sans-serif;
   background-color: var(--bg);
-  background-image: radial-gradient(
-    ellipse 80% 50% at 50% -10%,
-    rgba(108, 99, 255, 0.15) 0%,
-    transparent 70%
-  );
+  background-image: none;
   color: var(--text);
   line-height: 1.7;
   min-height: 100vh;
@@ -181,8 +182,12 @@ a  { text-decoration: none; color: inherit; }
   box-shadow: 0 8px 20px rgba(108, 99, 255, 0.25);
 }
 
-/* --- Tag / Chip --- */
-.tag {
+/* --- Tag / Chip ---
+   Shared by the About page's skill tags (.tag) and the
+   Projects page's tech chips (.proj-chip) — previously these
+   were two separate, slightly inconsistent components. */
+.tag,
+.proj-chip {
   display: inline-block;
   padding: 5px 14px;
   background: rgba(108, 99, 255, 0.1);
@@ -512,22 +517,24 @@ a  { text-decoration: none; color: inherit; }
   cursor: pointer;
 }
 
+/* Icon glyphs (Boxicons) instead of hotlinked third-party
+   logo images — no external image dependency, consistent
+   with the icon set already used across the nav. */
 .contact-icon-wrap {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: white;
+  background: rgba(108, 99, 255, 0.1);
+  border: 1px solid rgba(108, 99, 255, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
   transition: transform var(--tr), box-shadow var(--tr);
 }
 
-.contact-icon-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.contact-icon-wrap i {
+  font-size: 1.8rem;
+  color: var(--accent-light);
 }
 
 .contact-card:hover .contact-icon-wrap {
@@ -581,12 +588,133 @@ a  { text-decoration: none; color: inherit; }
   margin-top: 6px;
 }
 
-.proj-chip {
-  padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 50px;
-  font-size: 0.73rem;
+/* Skills & Tools — grid of small category cards below the
+   projects grid, each with a heading and a row of chips. */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-card h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent-light);
+}
+
+/* =============================================
+   EXPERIENCE
+   ============================================= */
+.exp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.exp-card {
+  padding: 28px;
+}
+
+.exp-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.exp-card-header h3 { font-size: 1.1rem; }
+
+.exp-dates {
+  font-size: 0.8rem;
+  color: var(--accent-light);
+  white-space: nowrap;
+}
+
+.exp-org {
+  font-size: 0.85rem;
   color: var(--text-muted);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.exp-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exp-card li {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  padding-left: 18px;
+  position: relative;
+}
+
+.exp-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Languages */
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.lang-card {
+  padding: 20px 22px;
+}
+
+.lang-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.lang-card-top strong {
+  font-family: 'Syne', sans-serif;
+  color: var(--white);
+  font-size: 0.98rem;
+}
+
+.lang-card-top span {
+  font-size: 0.78rem;
+  color: var(--accent-light);
+}
+
+.lang-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.lang-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
 }
 
 /* =============================================
@@ -620,17 +748,14 @@ a  { text-decoration: none; color: inherit; }
   .btn                { justify-content: center; }
   .contact-grid       { grid-template-columns: 1fr 1fr; }
   .about-stats        { grid-template-columns: 1fr 1fr; }
+  .skills-grid        { grid-template-columns: 1fr; }
+  .lang-grid          { grid-template-columns: 1fr; }
+  .exp-card-header    { flex-direction: column; align-items: flex-start; }
 }
 
 /* =============================================
    PAGE BACKGROUND ANIMATIONS
    ============================================= */
-
-/* Remove standard body background handling, apply per-page */
-body {
-  background-color: var(--bg);
-  background-image: none; /* override default */
-}
 
 /* 1. Hero / Home: Gradient Mesh */
 .page-home {
@@ -705,7 +830,24 @@ body {
   100% { background-position: 100% 50%; }
 }
 
-/* 4. Contact: Depth Grid Parallax */
+/* 4. Experience: Aurora, mirrored/slower variant of the Projects one
+      so the two feel related but distinct. */
+.page-experience {
+  background: var(--bg);
+  position: relative;
+}
+.page-experience::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(200deg, rgba(108, 99, 255, 0.12) 0%, transparent 45%, rgba(168, 156, 255, 0.07) 100%);
+  background-size: 200% 200%;
+  animation: auroraAnim 18s ease infinite alternate-reverse;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 5. Contact: Depth Grid Parallax */
 .page-contact {
   position: relative;
 }

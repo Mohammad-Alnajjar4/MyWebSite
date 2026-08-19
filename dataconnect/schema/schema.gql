@@ -1,0 +1,44 @@
+type Profile @table {
+  fullName: String!
+  email: String!
+  headline: String!
+  bio: String
+  websiteUrl: String
+  isPublic: Boolean
+}
+
+type Experience @table {
+  companyName: String!
+  roleTitle: String!
+  startDate: Date!
+  endDate: Date
+  description: String
+  location: String
+  profile: Profile!
+}
+
+type Project @table {
+  title: String!
+  description: String!
+  projectUrl: String
+  imageUrl: String
+  repositoryUrl: String
+  profile: Profile!
+  experience: Experience
+}
+
+type Skill @table {
+  name: String!
+  category: String!
+  proficiencyLevel: String
+  profile: Profile!
+}
+
+type Education @table {
+  institutionName: String!
+  degree: String!
+  graduationYear: Int!
+  gpa: Float
+  relevantCoursework: String
+  profile: Profile!
+}

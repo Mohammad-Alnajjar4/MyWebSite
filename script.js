@@ -1,6 +1,11 @@
 /* =============================================
    PORTFOLIO — script.js
    Shared JavaScript for all pages
+
+   NOTE: This file depends on firebase-config.js being loaded
+   first (see the <script> tag order in each HTML page). It
+   provides the global `firebaseConfig` and `isFirebaseConfigured`
+   used below.
    ============================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -59,18 +64,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ----- LOGIN / NAME GATE LOGIC (Firebase Integration) ----- */
-  // NOTE: Replace these placeholder values with your actual Firebase config keys
-  const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
-  };
-
   const hasVisited = sessionStorage.getItem('portfolio_visited');
-  
+
   if (!hasVisited) {
     // Hide main content overflow while gate is active
     document.body.style.overflow = 'hidden';
@@ -92,23 +87,28 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     document.body.insertAdjacentHTML('beforeend', gateHTML);
 
-    // Dynamically load Firebase SDK via CDN
+    // Dynamically load Firebase SDK via CDN — but ONLY if real config
+    // keys have been set (see firebase-config.js). This avoids loading
+    // two external scripts and logging console errors on every page
+    // view while the project is still using placeholder keys.
     const loadFirebase = async () => {
+      if (typeof isFirebaseConfigured === 'undefined' || !isFirebaseConfigured) {
+        return null;
+      }
       return new Promise((resolve) => {
         const appScript = document.createElement('script');
         appScript.src = "https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js";
-        
+
         appScript.onload = () => {
           const firestoreScript = document.createElement('script');
           firestoreScript.src = "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js";
           firestoreScript.onload = () => {
-            // Initialize Firebase
             try {
               firebase.initializeApp(firebaseConfig);
               const db = firebase.firestore();
               resolve(db);
             } catch (err) {
-              console.error("Firebase init error (likely missing config):", err);
+              console.error("Firebase init error:", err);
               resolve(null); // Proceed even if Firebase fails so the user isn't permanently locked out
             }
           };
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('gate-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const nameInput = document.getElementById('gate-name').value.trim();
-      
+
       if (nameInput) {
         // Show greeting
         document.getElementById('gate-form').style.display = 'none';
@@ -131,9 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
         greeting.textContent = `Welcome, ${nameInput}!`;
         greeting.style.display = 'block';
 
-        // Log to Firebase
+        // Log to Firebase (only runs if Firebase was actually configured)
         const db = await dbPromise;
-        if (db && firebaseConfig.projectId !== "YOUR_PROJECT_ID") {
+        if (db) {
           try {
             await db.collection("visitors").add({
               name: nameInput,
@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
               userAgent: navigator.userAgent,
               pathname: window.location.pathname
             });
-          } catch(err) {
+          } catch (err) {
             console.error("Failed to log visitor:", err);
           }
         }
@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Set session storage and remove gate
         sessionStorage.setItem('portfolio_visited', 'true');
         sessionStorage.setItem('visitor_name', nameInput);
-        
+
         setTimeout(() => {
           const gate = document.getElementById('login-gate');
           gate.classList.add('fade-out');
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ----- STAGGERED ENTRANCES HELPER ----- */
-  const staggerContainers = document.querySelectorAll('.projects-grid, .contact-grid');
+  const staggerContainers = document.querySelectorAll('.projects-grid, .contact-grid, .skills-grid, .exp-grid, .lang-grid');
   staggerContainers.forEach(container => {
     Array.from(container.children).forEach((child, index) => {
       child.classList.add('stagger-item');
@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }, { threshold: 0.1 });
-  
+
   document.querySelectorAll('.stagger-item').forEach(el => staggerObserver.observe(el));
 
   /* ----- PARTICLE SYSTEM ----- */
@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
         this.size = Math.random() * 2.5 + 1;
         this.color = colors[Math.floor(Math.random() * colors.length)];
         this.isAmbient = isAmbient;
-        
+
         if (isAmbient) {
           this.baseVx = (Math.random() - 0.5) * 0.3;
           this.baseVy = (Math.random() - 0.5) * 0.3;
@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const dx = mouseX - this.x;
           const dy = mouseY - this.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          
+
           if (dist < 120) {
             const force = (120 - dist) / 120;
             this.vx -= (dx / dist) * force * 0.6;
@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const initAmbient = () => {
       particles = particles.filter(p => !p.isAmbient);
-      const amount = Math.floor(window.innerWidth * window.innerHeight / 12000); 
+      const amount = Math.floor(window.innerWidth * window.innerHeight / 12000);
       for (let i = 0; i < amount; i++) {
         particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height, true));
       }
@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Throttle spawning
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
-      if (Math.sqrt(dx*dx + dy*dy) > 15) {
+      if (Math.sqrt(dx * dx + dy * dy) > 15) {
         spawnBurst(e.clientX, e.clientY);
         lastX = e.clientX;
         lastY = e.clientY;
@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const animateParticles = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
+
       for (let i = particles.length - 1; i >= 0; i--) {
         particles[i].update();
         particles[i].draw();
